@@ -1,0 +1,12 @@
+Startup Procedure:
+  1.  Start Docker services: Open a terminal, cd docker, then run docker-compose up -d.
+  2.  Start Backend Server: Open a second terminal, cd to project root, then run venv\\Scripts\\uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+  --reload.
+  3.  Start Frontend Server: Open a third terminal, cd frontend, then run npm start.
+  4.  Access App: Go to http://localhost:3000 in your browser.
+
+
+  To test insights, use curl commands in a separate terminal:
+  *   Generate weekly insight: curl -X POST "http://localhost:8000/api/v1/insights/weekly" -H "Content-Type: application/json" -d "{\"user_id\":
+  \"8c5322bd-a1fe-4497-93bd-0b9fcd48afc9\", \"period\": \"weekly\"}"
+  *   Retrieve insights history: curl "http://localhost:8000/api/v1/insights/history/8c5322bd-a1fe-4497-93bd-0b9fcd48afc9"
